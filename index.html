@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Код, который работает каждый день</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Раскладка: одна колонка 720px, проекты — карточки с полосой слева и метриками моноширинным */
+:root {
+  --bg: #f6f7f5;
+  --panel: #ffffff;
+  --ink: #15191b;
+  --dim: #5c6663;
+  --line: #dfe3df;
+  --accent: #16624a;
+  --accent-soft: #e6f0eb;
+
+  --display: 'Archivo', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', 'Consolas', monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #0f1315;
+    --panel: #161b1d;
+    --ink: #e8ece9;
+    --dim: #96a19d;
+    --line: #272f31;
+    --accent: #58c49c;
+    --accent-soft: #15302a;
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f1315;
+  --panel: #161b1d;
+  --ink: #e8ece9;
+  --dim: #96a19d;
+  --line: #272f31;
+  --accent: #58c49c;
+  --accent-soft: #15302a;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 20px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+h1 { font-size: 34px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); }
+h3 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: var(--accent); }
+
+/* Шапка */
+.lead { display: flex; flex-direction: column; gap: 14px; }
+.lead p { color: var(--dim); max-width: 60ch; }
+.lead strong { color: var(--ink); font-weight: 600; }
+
+.stack { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  font: 500 13px/1 var(--mono);
+  padding: 7px 10px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--dim);
+}
+.chip--on { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+
+/* Проекты */
+.section { display: flex; flex-direction: column; gap: 18px; }
+.cards { display: flex; flex-direction: column; gap: 16px; }
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.card__top { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.card__tag { font: 500 12px/1 var(--mono); color: var(--dim); }
+.card p { color: var(--dim); }
+.card p.what { color: var(--ink); }
+
+.facts { display: flex; flex-wrap: wrap; gap: 6px 20px; padding-top: 4px; }
+.fact { font: 400 13px/1.5 var(--mono); color: var(--dim); font-variant-numeric: tabular-nums; }
+.fact b { color: var(--ink); font-weight: 500; }
+
+.links { display: flex; gap: 14px; flex-wrap: wrap; padding-top: 2px; }
+.links a { font: 500 14px/1 var(--mono); text-decoration: none; border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+.links a:hover { color: var(--ink); border-color: var(--ink); }
+.links span { font: 400 14px/1 var(--mono); color: var(--dim); }
+
+/* Подвал */
+.foot { border-top: 1px solid var(--line); padding-top: 24px; display: flex; flex-direction: column; gap: 10px; }
+.foot p { color: var(--dim); font-size: 15px; }
+.foot .big { color: var(--ink); font-family: var(--display); font-size: 19px; font-weight: 600; }
+.contacts { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 6px; }
+.contacts a {
+  font: 500 14px/1 var(--mono);
+  text-decoration: none;
+  padding: 10px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 3px;
+  background: var(--accent-soft);
+}
+.contacts a:hover { color: var(--ink); border-color: var(--ink); }
+
+@media (max-width: 480px) {
+  .wrap { padding: 36px 16px 56px; gap: 34px; }
+  h1 { font-size: 27px; }
+  .card { padding: 18px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="lead">
+    <h1>Пишу системы, которыми пользуются каждый день</h1>
+    <p>Node.js и Python. Всё ниже — не учебные проекты: это CRM, в которой я веду свои продажи с сентября, телеграм-боты для команды и сайт, который принимает заявки реальных клиентов. Я их писал, выкладывал на хостинг и чинил, когда они ломались в бою.</p>
+    <div class="stack">
+      <span class="chip chip--on">Node.js</span>
+      <span class="chip chip--on">Python</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">Redis</span>
+      <span class="chip">Docker</span>
+      <span class="chip">aiogram</span>
+      <span class="chip">JavaScript ES-модули</span>
+      <span class="chip">PHP</span>
+      <span class="chip">Git</span>
+      <span class="chip">Linux-хостинг</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <h2>Проекты</h2>
+    <div class="cards">
+
+      <article class="card">
+        <div class="card__top">
+          <h3>Остатки на Wildberries</h3>
+          <span class="card__tag">Node.js без зависимостей · API маркетплейса · node:test</span>
+        </div>
+        <p class="what">Сервис, который сам обновляет остатки FBS на Wildberries: читает выгрузку складской программы и отправляет числа через API продавца, чтобы магазин не продавал то, чего на складе уже нет.</p>
+        <p>Главная работа тут не в запросах, а в грязных данных и чужих правилах. В выгрузке на три тысячи строк попадаются отрицательные остатки, дробные, «н/д», пустые ячейки и один баркод дважды с разными числами — всё это надо отбраковать и назвать, а не молча проглотить. API принимает не баркод, а идентификатор размера, и у части размеров баркодов два, так что сопоставление приходится строить самому. Отправка идёт пачками до тысячи позиций с учётом лимита запросов: на 429 сервис ждёт столько, сколько попросил сервер, и повторяет только упавшие пачки, а не весь файл. Если выгрузка не обновлялась больше часа, сервис ничего не пишет и зовёт человека — потому что тихо разослать устаревшие числа хуже, чем остановиться.</p>
+        <div class="facts">
+          <span class="fact"><b>3000</b> товаров за проход</span>
+          <span class="fact"><b>34</b> теста</span>
+          <span class="fact"><b>0</b> внешних зависимостей</span>
+        </div>
+        <div class="links"><a href="https://github.com/iserstuk/wb-stocks-sync">github.com/iserstuk/wb-stocks-sync</a><span>разбор решений и ошибок — в репозитории</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <h3>Team Bots</h3>
+          <span class="card__tag">Python · aiogram · PostgreSQL · Redis · Docker</span>
+        </div>
+        <p class="what">Система из трёх видов телеграм-ботов для управления командой: главный бот, бот заявок и персональные боты-зеркала, которые пользователь поднимает своим токеном.</p>
+        <p>Самое интересное — доставка сообщений. Записать в базу и отправить в Telegram нельзя одной операцией: упадёт сеть, и данные разойдутся. Поэтому сообщение кладётся в таблицу outbox в одной транзакции с изменением данных, а отправкой занимается отдельный цикл. Чужие токены ботов шифруются Fernet, состояния диалогов живут в Redis, доступ разделён по трём уровням с проверкой подписки на чаты.</p>
+        <div class="facts">
+          <span class="fact">outbox-паттерн</span>
+          <span class="fact">схема на <b>9</b> таблиц</span>
+          <span class="fact">запуск: <b>docker compose up</b></span>
+        </div>
+        <div class="links"><a href="https://github.com/iserstuk/team-bots">github.com/iserstuk/team-bots</a><span>README с архитектурой внутри</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <h3>Задачник</h3>
+          <span class="card__tag">Node.js без зависимостей · ES-модули</span>
+        </div>
+        <p class="what">CRM и планировщик для одного человека: воронка, задачи, недельные нормы, деньги. Пользуюсь каждый день с сентября 2026 года.</p>
+        <p>В <code>package.json</code> пустой <code>dependencies</code> — ни express, ни React, это решение, а не неумение. Приложение должно открываться мгновенно и работать годами без обновления зависимостей. Запись данных атомарная: сначала во временный файл, потом rename, поэтому выдернутое питание не рвёт базу. Битый файл не роняет программу — поднимается последний бэкап и показывается предупреждение. Схема версионируется и дозаполняется при загрузке. Если задачник открыт в двух окнах, клиент шлёт baseVersion и сервер честно сообщает о расхождении, а не затирает молча.</p>
+        <div class="facts">
+          <span class="fact"><b>31</b> тест на node:test</span>
+          <span class="fact"><b>0</b> внешних зависимостей</span>
+          <span class="fact">импорт выгрузки 2ГИС: <b>178</b> компаний</span>
+        </div>
+        <div class="links"><a href="https://github.com/iserstuk/zadachnik">github.com/iserstuk/zadachnik</a><span>README с разбором решений</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <h3>Задачник для менеджеров</h3>
+          <span class="card__tag">Node.js · роли и разграничение доступа</span>
+        </div>
+        <p class="what">Версия той же системы для наёмных сотрудников на обзвоне: каждый входит своим кодом, видит только закреплённые за ним компании и не видит денег.</p>
+        <p>Компания закрепляется за тем, кто первым по ней что-то сделал, поэтому двое не могут звонить в одну фирму, не заметив этого. Готовый лид передаётся владельцу одной кнопкой. Дневной отчёт уходит в телеграм-бота цифрами: раньше сотрудник слал скриншот, и бот распознавал его — лишний шаг и лишние ошибки.</p>
+        <div class="facts">
+          <span class="fact">роли: <b>owner / caller</b></span>
+          <span class="fact">импорт базы файлом</span>
+          <span class="fact">сводка по сотрудникам</span>
+        </div>
+        <div class="links"><span>код в том же репозитории, ветка для команды</span></div>
+      </article>
+
+      <article class="card">
+        <div class="card__top">
+          <h3>Порядок с душой</h3>
+          <span class="card__tag">PHP · JavaScript · боевой сайт</span>
+        </div>
+        <p class="what">Сайт клининговой компании: приём заявок, уведомления в телеграм, панель управления, через которую владелец меняет тексты и цены без моего участия.</p>
+        <p>Работает на хостинге и принимает заявки живых клиентов. Заявки с именами и телефонами лежат вне репозитория, пароль от панели и токен бота — тоже: репозиторий публичный, а персональным данным в нём не место. Согласие на обработку по 152-ФЗ в форме.</p>
+        <div class="facts">
+          <span class="fact">заявки в телеграм</span>
+          <span class="fact">админка без разработчика</span>
+          <span class="fact">152-ФЗ</span>
+        </div>
+        <div class="links"><a href="https://github.com/iserstuk/poryadok-s-dushoy">github.com/iserstuk/poryadok-s-dushoy</a></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Ещё</h2>
+    <p style="color:var(--dim)">Семь сайтов для клиентов в Ставрополе — от карт-центра до студии кухонь. Парсер 2ГИС и скрипты оценки лидов: выгрузка на 375 компаний чистится от дублей и филиалов и сортируется по тому, кто способен заплатить.</p>
+  </section>
+
+  <footer class="foot">
+    <p class="big">Ищу работу разработчиком на удалёнке</p>
+    <p>Студент, Ставрополь. Пишу на Node.js и Python, читаю чужой код и довожу до работающего состояния. Готов к тестовому заданию.</p>
+    <div class="contacts">
+      <a href="https://t.me/ssshyr">Телеграм @ssshyr</a>
+      <a href="https://github.com/iserstuk">github.com/iserstuk</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
