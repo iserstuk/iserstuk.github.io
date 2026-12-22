@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прибыль по артикулам Wildberries</title>
+<meta name="description" content="Прибыль по каждому артикулу и размеру из финансовых отчётов Wildberries">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311694a'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body><main>
+<p class="demo">Демо: магазин и цифры вымышлены, формат строк как в отчётах Wildberries. Автор: <a href="https://iserstuk.github.io">Игорь, разработчик</a>. Это копия страниц, сам сервис с API: <a href="https://wb-pribyl.vercel.app">wb-pribyl.vercel.app</a></p>
+<h1>Сколько заработал каждый товар</h1>
+<nav aria-label="Недели"><ul class="weeks">
+<li><a href="week-307401503.html">14–20 декабря</a></li>
+<li><a href="week-307401502.html" aria-current="page">7–13 декабря</a></li>
+<li><a href="week-307401501.html">30 ноября – 6 декабря</a></li>
+<li><a href="week-307401500.html">23–29 ноября</a></li>
+</ul></nav>
+
+
+<div class="stop" role="status"><b>Прибыль за эту неделю не считаем</b>
+<p>Загрузка оборвалась (WB ответил 429, попыток: 4). Не сошлось с итогом WB: продажи, к перечислению за товар, логистика, хранение, прочие удержания.</p>
+<p>Посчитать по неполным данным можно, но цифра будет неверной. Расчёт появится, как только отчёт загрузится целиком.</p></div>
+
+
+<dl class="source">
+<dt>Финансовый отчёт</dt><dd>22 декабря в 16:16, строк: 606, <span class="wait">неполный</span></dd>
+<dt>Расходы на рекламу</dt><dd>22 декабря в 16:16, <span class="good">полные</span></dd>
+<dt>Сверка с итогами WB</dt><dd><span class="wait">не сходится, разница ниже</span></dd>
+</dl>
+
+
+<h2>Где не сходится</h2>
+<div class="scroll"><table><thead><tr><th>Статья</th><th>Итог WB,&nbsp;₽</th><th>Сумма строк,&nbsp;₽</th><th>Разница,&nbsp;₽</th></tr></thead><tbody>
+<tr><td>Продажи</td><td>455 794,35</td><td>325 128,11</td><td class="key wait">−130 666,24</td></tr>
+<tr><td>К перечислению за товар</td><td>339 566,78</td><td>242 220,39</td><td class="key wait">−97 346,39</td></tr>
+<tr><td>Логистика</td><td>55 397,52</td><td>38 288,07</td><td class="key wait">−17 109,45</td></tr>
+<tr><td>Хранение</td><td>4 971,00</td><td>0,00</td><td class="key wait">−4 971,00</td></tr>
+<tr><td>Прочие удержания</td><td>542,00</td><td>0,00</td><td class="key wait">−542,00</td></tr>
+</tbody></table></div>
+
+
+
+
+
+
+<footer><p>Прибыль = перечисление от WB − логистика − хранение, штрафы и удержания − реклама − налог 6% с выручки − себестоимость.</p>
+<p>Удержания без артикула, например хранение, делятся между товарами по выручке.</p></footer>
+</main></body>
+</html>

@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кухни на заказ в Ставрополе по индивидуальному проекту — СТОЛЯРНАЯ № 7</title>
+<meta name="description" content="Мастерская корпусной мебели в Ставрополе. Проект, производство и монтаж кухни в одних руках. Срок 45 дней, от 450 000 ₽.">
+
+<!-- Шрифты лежат у нас, а не на fonts.gstatic.com: на одно соединение
+     меньше, и IP посетителя не уезжает на чужой домен. -->
+<link rel="preload" href="assets/fonts/eb-garamond-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<!-- При запуске заменить stolyarnaya7.vercel.app на боевой домен — здесь и в sitemap.xml -->
+<link rel="canonical" href="https://stolyarnaya7.vercel.app/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stolyarnaya7.vercel.app/">
+<meta property="og:title" content="Кухни на заказ в Ставрополе — СТОЛЯРНАЯ № 7">
+<meta property="og:description" content="Проект, производство и монтаж в одной мастерской. Срок 45 дней, вилка цены считается на сайте за две минуты.">
+<meta property="og:image" content="https://stolyarnaya7.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D-проект кухни с островом и надпись «СТОЛЯРНАЯ № 7, кухни на заказ в Ставрополе»">
+<meta property="og:site_name" content="СТОЛЯРНАЯ № 7">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- Фото первого экрана грузим раньше остальных: от него считается LCP -->
+<link rel="preload" as="image" fetchpriority="high" media="(min-width: 768px)"
+      href="assets/photo/photo-1643949915134-73a4c880f7c7-1600x1067.webp"
+      imagesrcset="assets/photo/photo-1643949915134-73a4c880f7c7-900x600.webp 900w,
+                   assets/photo/photo-1643949915134-73a4c880f7c7-1600x1067.webp 1600w,
+                   assets/photo/photo-1643949915134-73a4c880f7c7-2200x1467.webp 2200w"
+      imagesizes="100vw">
+<link rel="preload" as="image" fetchpriority="high" media="(max-width: 767px)"
+      href="assets/photo/photo-1643949915134-73a4c880f7c7-760x1000-e.webp"
+      imagesrcset="assets/photo/photo-1643949915134-73a4c880f7c7-760x1000-e.webp 760w,
+                   assets/photo/photo-1643949915134-73a4c880f7c7-1120x1475-e.webp 1120w"
+      imagesizes="100vw">
+</head>
+<body>
+
+<a class="skip" href="#main">К основному содержанию</a>
+
+<!-- ============ Шапка ============ -->
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <div class="hdr__bar">
+      <a class="hdr__logo" href="index.html">СТОЛЯРНАЯ&nbsp;№&nbsp;7</a>
+
+      <button class="burger" type="button" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <p class="hdr__cities">Ставрополь · Минеральные Воды · Краснодар</p>
+
+      <nav class="hdr__nav" aria-label="Основная навигация">
+        <a href="projects.html">Проекты</a>
+        <a href="calculator.html">Расчёт</a>
+        <a href="production.html">Производство</a>
+        <a href="designers.html">Дизайнерам</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="projects.html#podborka">Подборка<span class="fav-count" data-fav-count></span></a>
+      </nav>
+
+      <a class="hdr__catalog" href="#catalog">Каталог PDF</a>
+      <a class="hdr__phone" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a>
+    </div>
+  </div>
+
+  <nav class="menu" id="menu" aria-label="Меню">
+    <a href="projects.html">Проекты</a>
+    <a href="calculator.html">Расчёт</a>
+    <a href="production.html">Производство</a>
+    <a href="designers.html">Дизайнерам</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="projects.html#podborka">Подборка<span class="fav-count" data-fav-count></span></a>
+    <a href="#catalog">Каталог PDF</a>
+    <div class="menu__meta">
+      <p><a class="link" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></p>
+      <p class="small" style="color:var(--muted)">Ставрополь, ул. Дзержинского, 114<br>Пн–Сб 10:00–19:00</p>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <!-- ============ 1. Первый экран ============ -->
+  <section class="hero">
+    <picture>
+    <!-- На телефоне кадр 3:2 обрезался бы по бокам до безликой полосы,
+         поэтому для узких экранов просим у Unsplash вертикальный кроп. -->
+    <source media="(max-width: 767px)"
+            srcset="assets/photo/photo-1643949915134-73a4c880f7c7-760x1000-e.webp 760w,
+                    assets/photo/photo-1643949915134-73a4c880f7c7-1120x1475-e.webp 1120w"
+            sizes="100vw">
+    <img class="hero__media"
+         src="assets/photo/photo-1643949915134-73a4c880f7c7-1600x1067.webp"
+         srcset="assets/photo/photo-1643949915134-73a4c880f7c7-900x600.webp 900w,
+                 assets/photo/photo-1643949915134-73a4c880f7c7-1600x1067.webp 1600w,
+                 assets/photo/photo-1643949915134-73a4c880f7c7-2200x1467.webp 2200w"
+         sizes="100vw" width="1600" height="1067"
+         fetchpriority="high" decoding="async"
+         alt="Прямая кухня с кремовыми фасадами без ручек и подсветкой под верхним рядом">
+    </picture>
+    <div class="wrap">
+      <div class="hero__text">
+        <h1>Кухни, собранные по месту, а не по каталогу</h1>
+        <p>Проект, производство и монтаж в одной мастерской. Ставрополь, с 2012 года.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2. Коллекции ============ -->
+  <section class="section" id="collections">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Коллекции</span>
+        <h2>Три линейки, которые отличаются конструкцией, а не отделкой</h2>
+      </div>
+
+      <ul class="collections">
+        <li class="coll">
+          <a href="projects.html" style="text-decoration:none;color:inherit">
+            <img class="coll__media"
+                 src="assets/photo/photo-1701421047804-956d0988a237-760x950.webp"
+                 srcset="assets/photo/photo-1701421047804-956d0988a237-520x650.webp 520w,
+                         assets/photo/photo-1701421047804-956d0988a237-760x950.webp 760w,
+                         assets/photo/photo-1701421047804-956d0988a237-1100x1375.webp 1100w"
+                 sizes="(min-width: 768px) 31vw, 100vw" width="760" height="950"
+                 loading="lazy" decoding="async"
+                 alt="Прямая кухня со светлыми фасадами и варочной панелью вдоль одной стены">
+            <h3 class="coll__name">Прямая</h3>
+            <p class="price coll__price">450 000 – 750 000 ₽</p>
+            <p class="coll__text">Один ряд вдоль стены: когда кухня должна занять место и не забрать комнату.</p>
+          </a>
+        </li>
+        <li class="coll">
+          <a href="projects.html" style="text-decoration:none;color:inherit">
+            <img class="coll__media"
+                 src="assets/photo/photo-1758448755927-e5c5ae14790c-760x950.webp"
+                 srcset="assets/photo/photo-1758448755927-e5c5ae14790c-520x650.webp 520w,
+                         assets/photo/photo-1758448755927-e5c5ae14790c-760x950.webp 760w,
+                         assets/photo/photo-1758448755927-e5c5ae14790c-1100x1375.webp 1100w"
+                 sizes="(min-width: 768px) 31vw, 100vw" width="760" height="950"
+                 loading="lazy" decoding="async"
+                 alt="Кухонный остров с барными стульями и подвесными светильниками над ним">
+            <h3 class="coll__name">Островная</h3>
+            <p class="price coll__price">780 000 – 1 400 000 ₽</p>
+            <p class="coll__text">Остров выносит мойку и варочную в центр, вдоль стены остаётся только хранение.</p>
+          </a>
+        </li>
+        <li class="coll">
+          <a href="projects.html" style="text-decoration:none;color:inherit">
+            <img class="coll__media"
+                 src="assets/photo/photo-1701422054542-4a160a0c459c-760x950.webp"
+                 srcset="assets/photo/photo-1701422054542-4a160a0c459c-520x650.webp 520w,
+                         assets/photo/photo-1701422054542-4a160a0c459c-760x950.webp 760w,
+                         assets/photo/photo-1701422054542-4a160a0c459c-1100x1375.webp 1100w"
+                 sizes="(min-width: 768px) 31vw, 100vw" width="760" height="950"
+                 loading="lazy" decoding="async"
+                 alt="Высокий ряд деревянных фасадов от пола до потолка со встроенным духовым шкафом">
+            <h3 class="coll__name">Под потолок</h3>
+            <p class="price coll__price">900 000 – 1 800 000 ₽</p>
+            <p class="coll__text">Верхний ряд доходит до плиты перекрытия — без пыльного зазора и с хранением на всю высоту.</p>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 3. Квиз-расчёт врезкой ============
+       Первый шаг виден сразу, переходить никуда не нужно.
+       Расчёт показывается до того, как спросим телефон. -->
+  <section class="section section--tight" id="raschet">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Расчёт за две минуты</span>
+        <h2>Сколько будет стоить ваша кухня</h2>
+      </div>
+
+      <div class="quiz" data-quiz>
+        <p>Расчёт считается прямо в браузере. Если скрипты отключены — позвоните,
+          посчитаем вслух за пару минут: <a class="link" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Проект месяца ============ -->
+  <section class="section section--line" id="featured">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Проект месяца</span>
+      </div>
+
+      <div class="case">
+        <div class="case__media">
+          <figure>
+            <img src="assets/photo/photo-1671197244266-73129c97c096-1200x800.webp"
+                 srcset="assets/photo/photo-1671197244266-73129c97c096-800x533.webp 800w,
+                         assets/photo/photo-1671197244266-73129c97c096-1200x800.webp 1200w,
+                         assets/photo/photo-1671197244266-73129c97c096-1700x1133.webp 1700w"
+                 sizes="(min-width: 1024px) 56vw, 100vw" width="1200" height="800"
+                 loading="lazy" decoding="async"
+                 alt="Кухня-гостиная: остров с каменной столешницей по центру, высокий ряд с техникой вдоль стены">
+          </figure>
+          <figure>
+            <img src="assets/photo/photo-1785535573585-8f962fa3cda5-700x700.webp"
+                 srcset="assets/photo/photo-1785535573585-8f962fa3cda5-500x500.webp 500w,
+                         assets/photo/photo-1785535573585-8f962fa3cda5-700x700.webp 700w,
+                         assets/photo/photo-1785535573585-8f962fa3cda5-1000x1000.webp 1000w"
+                 sizes="(min-width: 1024px) 27vw, 100vw" width="700" height="700"
+                 loading="lazy" decoding="async"
+                 alt="Крупно: торец каменной столешницы, спущенный до пола по боковине острова">
+            <figcaption class="cap">Торец запилен под 45°, рисунок камня продолжается сверху вниз без разрыва.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/photo/photo-1645743754938-98b77f7524bd-700x700.webp"
+                 srcset="assets/photo/photo-1645743754938-98b77f7524bd-500x500.webp 500w,
+                         assets/photo/photo-1645743754938-98b77f7524bd-700x700.webp 700w,
+                         assets/photo/photo-1645743754938-98b77f7524bd-1000x1000.webp 1000w"
+                 sizes="(min-width: 1024px) 27vw, 100vw" width="700" height="700"
+                 loading="lazy" decoding="async"
+                 alt="Крупно: латунные ручки-рейлинги на светлом фасаде">
+            <figcaption class="cap">Латунь без лака: за год темнеет и перестаёт выглядеть новой.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case__text">
+          <h2>Кухня-гостиная 19 м², ЖК «Европейский»</h2>
+          <dl>
+            <dt>Что было</dt>
+            <dd>Ниша 4,2 метра с вентканалом в углу и окном в 60 см от торца. Планировка от дизайнера не сходилась по двум размерам.</dd>
+
+            <dt>Что сделали</dt>
+            <dd>Вынесли мойку и варочную на остров, вдоль стены оставили высокий ряд с техникой. Вентканал закрыли фальшпанелью в цвет фасадов.</dd>
+
+            <dt>Материалы</dt>
+            <dd>Фасады — эмаль по МДФ, корпус — ЛДСП Egger, столешница и стеновая панель — кварцевый агломерат, фурнитура Blum.</dd>
+
+            <dt>Срок и цена</dt>
+            <dd>51 день · 1 240 000 ₽</dd>
+          </dl>
+          <a class="linkline" href="project.html">Смотреть проект целиком</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4. Как устроена работа ============ -->
+  <section class="section section--tight section--line" id="process">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Как устроена работа</span>
+        <h2>Сорок четыре рабочих дня от замера до акта</h2>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <span class="step__n">01</span>
+          <h3>Замер и обмерный план</h3>
+          <p class="step__text">Приезжаем с лазером и фиксируем выносы, уклоны стен, высоту подоконника и каждую розетку.</p>
+          <span class="step__days">2 дня</span>
+        </li>
+        <li class="step">
+          <span class="step__n">02</span>
+          <h3>Проект и 3D</h3>
+          <p class="step__text">Два варианта планировки в чертежах и в объёме. Правки — до согласования, не после.</p>
+          <span class="step__days">7 дней</span>
+        </li>
+        <li class="step">
+          <span class="step__n">03</span>
+          <h3>Смета и договор</h3>
+          <p class="step__text">Позиции расписаны поштучно: корпус, фасады, столешница, фурнитура, техника, монтаж.</p>
+          <span class="step__days">3 дня</span>
+        </li>
+        <li class="step">
+          <span class="step__n">04</span>
+          <h3>Производство</h3>
+          <p class="step__text">Раскрой, кромка, покраска и сборка корпусов в собственном цехе на Старомарьевском шоссе.</p>
+          <span class="step__days">30 дней</span>
+        </li>
+        <li class="step">
+          <span class="step__n">05</span>
+          <h3>Монтаж</h3>
+          <p class="step__text">Ставим, подключаем, вывозим упаковку. Сдаём по акту с проверкой хода каждого фасада.</p>
+          <span class="step__days">2 дня</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ 5. Материалы ============ -->
+  <section class="section" id="materials">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Материалы</span>
+        <h2>Пять позиций, из которых складывается цена</h2>
+      </div>
+
+      <ul class="materials">
+        <li>
+          <img class="mat__media"
+               src="assets/photo/photo-1611072337226-1140ab367200-560x560.webp"
+               srcset="assets/photo/photo-1611072337226-1140ab367200-400x400.webp 400w,
+                       assets/photo/photo-1611072337226-1140ab367200-560x560.webp 560w,
+                       assets/photo/photo-1611072337226-1140ab367200-800x800.webp 800w"
+               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 31vw, 100vw" width="560" height="560"
+               loading="lazy" decoding="async"
+               alt="Текстура массива дуба со светлым прямым распилом">
+          <h3 class="mat__title">Массив дуба</h3>
+          <p class="mat__lead">Цельная древесина в рамке фасада и в торцах.</p>
+          <p class="mat__why">Через десять лет её перешлифовывают, а не меняют.</p>
+        </li>
+        <li>
+          <img class="mat__media"
+               src="assets/photo/photo-1635841582997-8acd24605d8c-560x560.webp"
+               srcset="assets/photo/photo-1635841582997-8acd24605d8c-400x400.webp 400w,
+                       assets/photo/photo-1635841582997-8acd24605d8c-560x560.webp 560w,
+                       assets/photo/photo-1635841582997-8acd24605d8c-800x800.webp 800w"
+               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 31vw, 100vw" width="560" height="560"
+               loading="lazy" decoding="async"
+               alt="Текстура шпона с выраженным рисунком волокна">
+          <h3 class="mat__title">Шпон</h3>
+          <p class="mat__lead">Тонкий срез настоящего дерева на стабильной основе.</p>
+          <p class="mat__why">Рисунок подбираем в раскрой — волокно продолжается с фасада на фасад.</p>
+        </li>
+        <li>
+          <img class="mat__media"
+               src="assets/photo/photo-1732885480010-55f88e556afb-560x560.webp"
+               srcset="assets/photo/photo-1732885480010-55f88e556afb-400x400.webp 400w,
+                       assets/photo/photo-1732885480010-55f88e556afb-560x560.webp 560w,
+                       assets/photo/photo-1732885480010-55f88e556afb-800x800.webp 800w"
+               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 31vw, 100vw" width="560" height="560"
+               loading="lazy" decoding="async"
+               alt="Фасад в приглушённой зелёной эмали с латунной ручкой">
+          <h3 class="mat__title">Эмаль по МДФ</h3>
+          <p class="mat__lead">Семь слоёв с промежуточной шлифовкой каждого.</p>
+          <p class="mat__why">Не желтеет над плитой и не выгорает у южного окна.</p>
+        </li>
+        <li>
+          <img class="mat__media"
+               src="assets/photo/photo-1581710515207-e12b6e176779-560x560.webp"
+               srcset="assets/photo/photo-1581710515207-e12b6e176779-400x400.webp 400w,
+                       assets/photo/photo-1581710515207-e12b6e176779-560x560.webp 560w,
+                       assets/photo/photo-1581710515207-e12b6e176779-800x800.webp 800w"
+               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 31vw, 100vw" width="560" height="560"
+               loading="lazy" decoding="async"
+               alt="Поверхность кварцевого агломерата кремового оттенка">
+          <h3 class="mat__title">Кварцевый агломерат</h3>
+          <p class="mat__lead">92% кварца и полимерная смола, толщина 20 мм.</p>
+          <p class="mat__why">Не впитывает вино и кофе, в отличие от мрамора.</p>
+        </li>
+        <li>
+          <img class="mat__media"
+               src="assets/photo/photo-1732885479418-6e50e6f00397-560x560.webp"
+               srcset="assets/photo/photo-1732885479418-6e50e6f00397-400x400.webp 400w,
+                       assets/photo/photo-1732885479418-6e50e6f00397-560x560.webp 560w,
+                       assets/photo/photo-1732885479418-6e50e6f00397-800x800.webp 800w"
+               sizes="(min-width: 1024px) 25vw, (min-width: 640px) 31vw, 100vw" width="560" height="560"
+               loading="lazy" decoding="async"
+               alt="Выдвижные деревянные ящики с латунными ручками">
+          <h3 class="mat__title">Фурнитура Blum</h3>
+          <p class="mat__lead">Направляющие, петли и подъёмники австрийской сборки.</p>
+          <p class="mat__why">Это то, чем кухня открывается по тридцать раз в день.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 6. Цифры ============ -->
+  <section class="section section--airy section--line">
+    <div class="wrap">
+      <h2 class="vh">Мастерская в цифрах</h2>
+      <ul class="figures">
+        <li>14 <span>лет</span></li>
+        <li>390 <span>кухонь</span></li>
+        <li>45 <span>дней средний срок</span></li>
+        <li>5 <span>лет гарантии</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ 7. Отзывы ============ -->
+  <section class="section section--line" id="reviews">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Отзывы</span>
+      </div>
+
+      <div class="reviews">
+        <blockquote class="review">
+          <p>Мы пришли с планировкой от дизайнера, в которой не сходились два размера. Разошлись через полтора часа с обмерным планом, где сошлось всё.</p>
+          <footer>Ирина · Ставрополь, ул. Шпаковская</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>Остров собирали на месте четыре часа. Монтажники ушли — я не нашла ни одной стружки, даже под плинтусом.</p>
+          <footer>Алексей · станица Новомарьевская</footer>
+        </blockquote>
+        <blockquote class="review">
+          <p>Кухне четвёртый год. Петли подтягивали один раз, по гарантии, в день обращения.</p>
+          <footer>Марина · Михайловск</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 9. Каталог PDF ============ -->
+  <section class="section section--line" id="catalog">
+    <div class="wrap">
+      <div class="offer">
+        <div>
+          <span class="label">Каталог</span>
+          <h2>Сорок проектов с ценами и составом</h2>
+          <p style="margin-top:20px">Планировка, материалы по позициям, срок и итоговая цена каждой кухни —
+            то же, что мы показываем в салоне, только с собой. Смотреть удобнее с планшета.</p>
+          <p class="cap">PDF, 40 страниц. Ссылка придёт в WhatsApp, файл скачается сразу.</p>
+        </div>
+
+        <form class="form" data-lead="Каталог PDF" data-goal="catalog_lead"
+              data-file="assets/katalog-stolyarnaya-7.pdf"
+              data-ok="Каталог скачивается, ссылку продублируем в WhatsApp.">
+          <div class="field">
+            <label class="field__label" for="cat-phone">Телефон</label>
+            <input class="field__input" id="cat-phone" type="tel" name="phone" inputmode="tel"
+                   autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="cat-mail">Почта, если удобнее туда</label>
+            <input class="field__input" id="cat-mail" type="email" name="email" data-title="Почта"
+                   autocomplete="email" placeholder="imya@pochta.ru">
+          </div>
+          <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label class="check"><input type="checkbox" name="consent" required>
+            <span>Согласен на обработку персональных данных и c <a class="link" href="policy.html">политикой</a></span></label>
+          <button class="btn btn--primary" type="submit">Получить каталог</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 10. Дизайнерам ============ -->
+  <section class="section trade" id="designers">
+    <div class="wrap">
+      <div class="offer">
+        <div>
+          <span class="label">Дизайнерам интерьера</span>
+          <h2>Вы ведёте клиента — мы считаем, делаем и монтируем</h2>
+          <p class="trade__lead" style="margin-top:20px">10% с проекта, очередь на производстве вперёд общей
+            и чертежи в DWG в день согласования.</p>
+          <a class="btn btn--on-deep" style="margin-top:32px" href="designers.html">Условия и заявка</a>
+        </div>
+
+        <ul class="offer-list">
+          <li><b>10% с проекта</b><span>Выплачиваем после монтажа, по акту. Без порогов и накопительных схем.</span></li>
+          <li><b>30 дней вместо 45</b><span>Заказ дизайнера встаёт в очередь первым.</span></li>
+          <li><b>Чертежи и DWG</b><span>Развёртки, узлы и спецификация — в день согласования.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 11. Запись на замер ============ -->
+  <section class="section section--line" id="zamer">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Запись на замер</span>
+        <h2>Выберите день — приедем и снимем размеры</h2>
+      </div>
+
+      <div data-booking>
+        <p>Календарь работает в браузере со скриптами. Если их нет — позвоните,
+          запишем на ближайший свободный день: <a class="link" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></p>
+      </div>
+
+      <div class="channels" style="margin-top:64px">
+        <div class="channel">
+          <p class="channel__name">Перезвоним за 30 секунд</p>
+          <p class="channel__note">Если замер пока рано, а спросить хочется.</p>
+          <form class="form" style="margin-top:18px" data-lead="Обратный звонок" data-goal="callback_lead"
+                data-ok="Набираем ваш номер.">
+            <div class="field">
+              <label class="field__label" for="cb-phone">Телефон</label>
+              <input class="field__input" id="cb-phone" type="tel" name="phone" inputmode="tel"
+                     autocomplete="tel" placeholder="+7 (___) ___-__-__" required>
+            </div>
+            <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label class="check"><input type="checkbox" name="consent" required>
+              <span>Согласен на обработку персональных данных и c <a class="link" href="policy.html">политикой</a></span></label>
+            <button class="btn btn--ghost" type="submit">Жду звонка</button>
+          </form>
+        </div>
+
+        <a class="channel" data-chat="wa" href="#">
+          <span class="channel__name">WhatsApp</span>
+          <span class="channel__note">Пришлём расчёт и фото похожих работ. В рабочее время отвечаем минут за десять.</span>
+        </a>
+
+        <a class="channel" data-chat="tg" href="#">
+          <span class="channel__name">Telegram</span>
+          <span class="channel__note">Тот же разговор, если вам привычнее здесь.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 12. Приглашение ============ -->
+  <section class="section invite" id="invite">
+    <div class="wrap">
+      <div class="invite__body">
+        <h2>Приезжайте в салон — покажем образцы и посчитаем вашу кухню</h2>
+        <div class="invite__side">
+          <p class="invite__meta">
+            <b data-cfg="address">Ставрополь, ул. Дзержинского, 114</b><br>
+            <span data-cfg="hours">Пн–Сб 10:00–19:00</span><br>
+            <a class="link" style="color:var(--paper);text-decoration-color:var(--on-deep)" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a>
+          </p>
+          <a class="btn btn--on-deep" href="contacts.html">Записаться</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ Подвал ============ -->
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <section>
+        <h2>Контакты</h2>
+        <ul>
+          <li><a href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></li>
+          <li><p data-cfg="address">Ставрополь, ул. Дзержинского, 114</p></li>
+          <li><p data-cfg="hours">Пн–Сб 10:00–19:00</p></li>
+          <li><p>Цех: Старомарьевское шоссе, 16</p></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Разделы</h2>
+        <ul>
+          <li><a href="projects.html">Проекты</a></li>
+          <li><a href="calculator.html">Расчёт стоимости</a></li>
+          <li><a href="production.html">Производство</a></li>
+          <li><a href="designers.html">Дизайнерам</a></li>
+          <li><a href="status.html">Статус заказа</a></li>
+          <li><a href="contacts.html">Салон и маршрут</a></li>
+          <li><a href="#catalog">Каталог PDF</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Документы</h2>
+        <ul>
+          <li><a href="policy.html">Политика обработки персональных данных</a></li>
+          <li><a href="policy.html#soglasie">Согласие на обработку данных</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="foot__demo">
+      <span>Демонстрационная версия сайта. Компания, контакты и цены вымышлены.</span>
+      <span>© 2026 СТОЛЯРНАЯ № 7</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Липкая панель. Появляется после первого экрана, тело получает отступ снизу. -->
+<div class="sticky" id="sticky">
+  <a href="tel:+78652000000">Позвонить</a>
+  <a data-chat="wa" href="#">WhatsApp</a>
+  <a href="#raschet">Расчёт</a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FurnitureStore",
+  "name": "СТОЛЯРНАЯ № 7",
+  "description": "Мастерская корпусной мебели в Ставрополе: проект, производство и монтаж кухни в одних руках.",
+  "url": "https://stolyarnaya7.vercel.app/",
+  "image": "https://stolyarnaya7.vercel.app/assets/og.jpg",
+  "telephone": "+78652000000",
+  "priceRange": "450000-1800000 RUB",
+  "foundingDate": "2012",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "ул. Дзержинского, 114",
+    "addressLocality": "Ставрополь",
+    "addressRegion": "Ставропольский край",
+    "addressCountry": "RU"
+  },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "10:00",
+    "closes": "19:00"
+  }],
+  "areaServed": [
+    { "@type": "City", "name": "Ставрополь" },
+    { "@type": "City", "name": "Минеральные Воды" },
+    { "@type": "City", "name": "Краснодар" }
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "name": "Прямая кухня",
+      "priceSpecification": { "@type": "PriceSpecification", "minPrice": 450000, "maxPrice": 750000, "priceCurrency": "RUB" }
+    },
+    {
+      "@type": "Offer",
+      "name": "Островная кухня",
+      "priceSpecification": { "@type": "PriceSpecification", "minPrice": 780000, "maxPrice": 1400000, "priceCurrency": "RUB" }
+    },
+    {
+      "@type": "Offer",
+      "name": "Кухня под потолок",
+      "priceSpecification": { "@type": "PriceSpecification", "minPrice": 900000, "maxPrice": 1800000, "priceCurrency": "RUB" }
+    }
+  ]
+}
+</script>
+
+<script src="config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

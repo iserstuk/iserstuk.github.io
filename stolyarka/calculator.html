@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расчёт стоимости кухни за две минуты — СТОЛЯРНАЯ № 7, Ставрополь</title>
+<meta name="description" content="Пять вопросов — и вы видите вилку цены на свою кухню: форма, длина, фасады, столешница, техника. Расчёт показываем сразу, до телефона.">
+
+<link rel="preload" href="assets/fonts/eb-garamond-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-normal-400-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<link rel="canonical" href="https://stolyarnaya7.vercel.app/calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://stolyarnaya7.vercel.app/calculator.html">
+<meta property="og:title" content="Расчёт стоимости кухни за две минуты">
+<meta property="og:description" content="Пять вопросов — и видно вилку цены. Расчёт показываем сразу, телефон спрашиваем после. Плюс калькулятор рассрочки.">
+<meta property="og:image" content="https://stolyarnaya7.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="3D-проект кухни с островом и надпись «СТОЛЯРНАЯ № 7, кухни на заказ в Ставрополе»">
+<meta property="og:site_name" content="СТОЛЯРНАЯ № 7">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body>
+
+<a class="skip" href="#main">К основному содержанию</a>
+
+<header class="hdr" id="hdr">
+  <div class="wrap">
+    <div class="hdr__bar">
+      <a class="hdr__logo" href="index.html">СТОЛЯРНАЯ&nbsp;№&nbsp;7</a>
+
+      <button class="burger" type="button" id="burger" aria-label="Меню" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <p class="hdr__cities">Ставрополь · Минеральные Воды · Краснодар</p>
+
+      <nav class="hdr__nav" aria-label="Основная навигация">
+        <a href="projects.html">Проекты</a>
+        <a href="calculator.html" aria-current="page">Расчёт</a>
+        <a href="production.html">Производство</a>
+        <a href="designers.html">Дизайнерам</a>
+        <a href="contacts.html">Контакты</a>
+        <a href="projects.html#podborka">Подборка<span class="fav-count" data-fav-count></span></a>
+      </nav>
+
+      <a class="hdr__catalog" href="index.html#catalog">Каталог PDF</a>
+      <a class="hdr__phone" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a>
+    </div>
+  </div>
+
+  <nav class="menu" id="menu" aria-label="Меню">
+    <a href="projects.html">Проекты</a>
+    <a href="calculator.html">Расчёт</a>
+    <a href="production.html">Производство</a>
+    <a href="designers.html">Дизайнерам</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="projects.html#podborka">Подборка<span class="fav-count" data-fav-count></span></a>
+    <a href="index.html#catalog">Каталог PDF</a>
+    <div class="menu__meta">
+      <p><a class="link" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></p>
+      <p class="small" style="color:var(--muted)">Ставрополь, ул. Дзержинского, 114<br>Пн–Сб 10:00–19:00</p>
+    </div>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="section section--tight">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Расчёт</span>
+        <h1>Сколько будет стоить ваша кухня</h1>
+        <p class="lead" style="margin-top:22px;max-width:46ch;color:var(--muted)">
+          Пять вопросов. Вилку покажем сразу, телефон спросим после — и только если захотите
+          зафиксировать цену.</p>
+      </div>
+
+      <div class="quiz" data-quiz>
+        <p>Расчёт считается прямо в браузере. Если скрипты отключены — позвоните,
+          посчитаем вслух за пару минут: <a class="link" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Рассрочка идёт сразу за расчётом: вопрос «а можно частями»
+       возникает в ту же секунду, когда человек увидел сумму. -->
+  <section class="section section--line" id="rassrochka">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Рассрочка</span>
+        <h2>Если платить частями</h2>
+        <p style="margin-top:18px;max-width:52ch;color:var(--muted)">До шести месяцев рассрочку
+          даёт сама мастерская, без банка и без переплаты. Дольше — рассрочка банка-партнёра,
+          и тогда переплата появляется; её видно в расчёте.</p>
+      </div>
+
+      <div data-installment>
+        <p>Калькулятор работает в браузере со скриптами. Если их нет — позвоните,
+          посчитаем вслух: <a class="link" href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Вопросы, которые возникают сразу после того, как человек увидел сумму.
+       Тот же текст размечен как FAQPage внизу страницы. -->
+  <section class="section section--line" id="voprosy">
+    <div class="wrap">
+      <div class="section__head">
+        <span class="label">Вопросы о цене</span>
+        <h2>Что спрашивают сразу после расчёта</h2>
+      </div>
+
+      <dl class="faq">
+        <dt>Что входит в цену кухни?</dt>
+        <dd>Корпуса из ЛДСП Egger, фасады выбранного уровня, столешница и фартук из одного
+          материала, фурнитура Blum с доводчиками, подсветка рабочей зоны, доставка
+          по Ставрополю и монтаж. Техника — отдельной строкой, её видно в расчёте.</dd>
+
+        <dt>Что в цену не входит?</dt>
+        <dd>Вынос и перенос коммуникаций, демонтаж старой кухни, нестандартные радиусные
+          фасады и техника сверх базового набора. Это считается отдельно и всегда называется
+          вслух до договора, а не появляется в смете задним числом.</dd>
+
+        <dt>Почему вилка, а не точная цена?</dt>
+        <dd>Пока нет обмерного плана, никто не знает про уклон стены в полтора сантиметра
+          и вентканал, который вылезает в угол. Вилка ±8% честно показывает этот зазор.
+          После замера цена становится одним числом и фиксируется в договоре.</dd>
+
+        <dt>Можно ли платить частями?</dt>
+        <dd>До шести месяцев рассрочку даёт сама мастерская, без банка и без переплаты.
+          На более длинный срок — рассрочка банка-партнёра, переплату видно
+          в <a class="link" href="#rassrochka">калькуляторе выше</a>.</dd>
+
+        <dt>Сколько ждать кухню?</dt>
+        <dd>В среднем 45 рабочих дней от подписания договора до акта: два дня на замер,
+          семь на проект, три на смету, тридцать на производство и два на монтаж.</dd>
+      </dl>
+
+      <p style="margin-top:36px"><a class="linkline" href="contacts.html#zamer">Записаться на замер</a></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__cols">
+      <section>
+        <h2>Контакты</h2>
+        <ul>
+          <li><a href="tel:+78652000000" data-cfg="phone">+7 (8652) 00-00-00</a></li>
+          <li><p data-cfg="address">Ставрополь, ул. Дзержинского, 114</p></li>
+          <li><p data-cfg="hours">Пн–Сб 10:00–19:00</p></li>
+          <li><p>Цех: Старомарьевское шоссе, 16</p></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Разделы</h2>
+        <ul>
+          <li><a href="projects.html">Проекты</a></li>
+          <li><a href="calculator.html">Расчёт стоимости</a></li>
+          <li><a href="production.html">Производство</a></li>
+          <li><a href="designers.html">Дизайнерам</a></li>
+          <li><a href="status.html">Статус заказа</a></li>
+          <li><a href="contacts.html">Салон и маршрут</a></li>
+          <li><a href="index.html#catalog">Каталог PDF</a></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Документы</h2>
+        <ul>
+          <li><a href="policy.html">Политика обработки персональных данных</a></li>
+          <li><a href="policy.html#soglasie">Согласие на обработку данных</a></li>
+        </ul>
+      </section>
+    </div>
+
+    <p class="foot__demo">
+      <span>Демонстрационная версия сайта. Компания, контакты и цены вымышлены.</span>
+      <span>© 2026 СТОЛЯРНАЯ № 7</span>
+    </p>
+  </div>
+</footer>
+
+<div class="sticky" id="sticky">
+  <a href="tel:+78652000000">Позвонить</a>
+  <a data-chat="wa" href="#">WhatsApp</a>
+  <a href="contacts.html#zamer">Замер</a>
+</div>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Что входит в цену кухни?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Корпуса из ЛДСП Egger, фасады выбранного уровня, столешница и фартук из одного материала, фурнитура Blum с доводчиками, подсветка рабочей зоны, доставка по Ставрополю и монтаж. Техника — отдельной строкой, её видно в расчёте." }
+    },
+    {
+      "@type": "Question",
+      "name": "Что в цену не входит?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Вынос и перенос коммуникаций, демонтаж старой кухни, нестандартные радиусные фасады и техника сверх базового набора. Это считается отдельно и всегда называется вслух до договора." }
+    },
+    {
+      "@type": "Question",
+      "name": "Почему вилка, а не точная цена?",
+      "acceptedAnswer": { "@type": "Answer", "text": "Пока нет обмерного плана, неизвестны уклон стен и вентканалы. Вилка ±8% показывает этот зазор. После замера цена становится одним числом и фиксируется в договоре." }
+    },
+    {
+      "@type": "Question",
+      "name": "Можно ли платить частями?",
+      "acceptedAnswer": { "@type": "Answer", "text": "До шести месяцев рассрочку даёт сама мастерская, без банка и без переплаты. На более длинный срок — рассрочка банка-партнёра, переплату видно в калькуляторе." }
+    },
+    {
+      "@type": "Question",
+      "name": "Сколько ждать кухню?",
+      "acceptedAnswer": { "@type": "Answer", "text": "В среднем 45 рабочих дней от подписания договора до акта: два дня на замер, семь на проект, три на смету, тридцать на производство и два на монтаж." }
+    }
+  ]
+}
+</script>
+
+<script src="config.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

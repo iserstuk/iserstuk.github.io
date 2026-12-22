@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Кухни на заказ в Ставрополе — образец сайта</title>
+<meta name="description" content="Образец сайта для производства кухонь: цены за погонный метр, портфолио работ, этапы, материалы. Название, контакты и цены в образце вымышлены.">
+<meta name="theme-color" content="#F7F3EC">
+
+<!-- OG правится вручную: WhatsApp читает эти теги до запуска JS, из config.js они не подставятся.
+     og:image и og:url обязаны быть АБСОЛЮТНЫМИ ссылками с доменом — относительный
+     путь WhatsApp не покажет. Перед заливкой подставить реальный домен сайта
+     в три места ниже: og:image, og:url и canonical.
+     Пока этого не сделано, выгрузка.ps1 остановится и напомнит. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Образец сайта: кухни на заказ в Ставрополе">
+<meta property="og:description" content="Как может выглядеть сайт мебельного производства. Название, контакты и цены в образце вымышлены.">
+<meta property="og:image" content="https://kuhni-stavropol.vercel.app/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://kuhni-stavropol.vercel.app/">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://kuhni-stavropol.vercel.app/">
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23B4552F'/><path d='M16 17h32v7H16zM16 30h13v17H16zM35 30h13v17H35z' fill='%23F7F3EC'/></svg>">
+
+<!-- Шрифты свои, из assets/fonts. Внешних доменов на странице нет вообще. -->
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/prata-cyrillic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/golos-text-cyrillic.woff2" crossorigin>
+
+<script src="config.js"></script>
+<script>
+  // Грузим фото первого экрана как можно раньше — это главная картинка страницы
+  document.head.insertAdjacentHTML('beforeend',
+    '<link rel="preload" as="image" fetchpriority="high" href="' + CONFIG.hero.photo + '">');
+</script>
+
+<style>
+:root{
+  --cream:  #F7F3EC;
+  --sand:   #EDE4D7;
+  --white:  #FFFFFF;
+  --ink:    #1B1815;
+  --body:   #3A332C;
+  --muted:  #6E655C;
+  --oak:    #B98B5E;
+  --accent: #B4552F;
+  --line:   rgba(27,24,21,.14);
+  --wrap: min(1120px, 90vw);
+  --gut: max(5vw, calc((100vw - 1120px) / 2));
+  --head: 62px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+body{
+  margin:0; background:var(--cream); color:var(--body);
+  font:400 16px/1.75 'Golos Text', system-ui, -apple-system, Segoe UI, sans-serif;
+  overflow-x:hidden;
+  padding-bottom:58px; /* место под липкую полосу связи */
+}
+/* Заголовки нигде не капсом и не разряженные — так на всех трёх референсах */
+h1,h2,h3{font-family:'Prata', Georgia, serif; font-weight:400; color:var(--ink); margin:0; line-height:1.2}
+h1{font-size:clamp(28px,4.6vw,44px); line-height:1.14}
+h2{font-size:clamp(22px,3vw,32px)}
+h3{font-size:19px}
+p{margin:0}
+img{max-width:100%; height:auto; display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent); outline-offset:3px}
+
+.wrap{width:var(--wrap); margin-inline:auto}
+section{padding:clamp(52px,7vw,96px) 0; scroll-margin-top:var(--head)}
+.band{background:var(--sand)}
+.sec{margin-bottom:clamp(26px,4vw,46px); max-width:60ch}
+.lead{color:var(--muted); margin-top:14px}
+
+/* Кнопки: без скруглений, 14px, спокойные. Вторая — просто подчёркнутая ссылка */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:50px; padding:14px 32px; border:1px solid var(--ink); border-radius:0;
+  font:500 14px/1 'Golos Text', sans-serif; text-decoration:none; cursor:pointer;
+  background:var(--ink); color:var(--cream); transition:background .2s, color .2s, border-color .2s;
+}
+.btn:hover{background:var(--accent); border-color:var(--accent); color:#fff}
+.btn--ghost{background:transparent; color:var(--ink)}
+.btn--ghost:hover{background:var(--ink); border-color:var(--ink); color:var(--cream)}
+.lnk{
+  display:inline-flex; align-items:center; min-height:44px; font-size:15px; color:var(--ink);
+  text-decoration:underline; text-underline-offset:5px; text-decoration-thickness:1px;
+  text-decoration-color:var(--oak);
+}
+.lnk:hover{color:var(--accent); text-decoration-color:var(--accent)}
+
+/* Шапка */
+.hdr{position:sticky; top:0; z-index:40; background:rgba(247,243,236,.95);
+  backdrop-filter:saturate(140%) blur(10px); border-bottom:1px solid var(--line)}
+.hdr__in{display:flex; align-items:center; gap:16px; height:var(--head)}
+.logo{font-family:'Prata',serif; font-size:18px; color:var(--ink); text-decoration:none;
+  margin-right:auto; white-space:nowrap}
+.logo span{color:var(--accent)}
+.hdr__tel{
+  display:none; align-items:center; gap:8px; min-height:44px; padding:0; border:0; background:none;
+  font:500 15px 'Golos Text', sans-serif; color:var(--ink); white-space:nowrap; cursor:pointer;
+}
+.hdr__tel:hover{color:var(--accent)}
+.hdr__tel svg{width:17px; height:17px}
+.hdr .btn{min-height:44px; padding:12px 22px; font-size:13px; white-space:nowrap}
+
+/* Первый экран */
+.hero{position:relative; overflow:hidden; padding:0}
+.hero__photo{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0}
+.hero::after{content:''; position:absolute; inset:0; z-index:1;
+  background:linear-gradient(180deg, rgba(27,24,21,.86) 0%, rgba(27,24,21,.74) 50%, rgba(27,24,21,.9) 100%)}
+.hero__in{padding:clamp(56px,12vw,96px) 0 clamp(48px,10vw,80px)}
+.hero__text{position:relative; z-index:2; color:#fff}
+.hero__text h1{color:#fff; margin:12px 0 0}
+.over{font-size:15px; color:#DCC7AE}
+.hero__sub{margin-top:18px; font-size:17px; color:rgba(255,255,255,.84); max-width:46ch}
+.hero__cta{display:flex; flex-wrap:wrap; gap:14px 24px; align-items:center; margin-top:30px}
+.hero .btn{background:var(--cream); border-color:var(--cream); color:var(--ink)}
+.hero .btn:hover{background:var(--accent); border-color:var(--accent); color:#fff}
+.hero .lnk{color:#fff; text-decoration-color:rgba(255,255,255,.5)}
+.hero .lnk:hover{color:#fff; text-decoration-color:#fff}
+.trust{display:flex; flex-wrap:wrap; gap:6px 28px; margin-top:36px; padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.2); color:rgba(255,255,255,.76); font-size:15px}
+.trust b{font-weight:500; color:#fff}
+
+/* Цены: три уровня со своим фото — видно, чем ЛДСП отличается от эмали */
+.tiers{display:grid; gap:clamp(26px,3.5vw,34px)}
+.tier{display:grid; align-content:start; min-width:0}
+.tier__ph{overflow:hidden; background:rgba(27,24,21,.06); display:block; margin-bottom:18px}
+.tier img{width:100%; aspect-ratio:10/7; object-fit:cover; transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.tier:hover img{transform:scale(1.03)}
+.tier__top{display:flex; align-items:baseline; justify-content:space-between; gap:16px}
+.tier__price{font-family:'Prata',serif; font-size:clamp(21px,2.2vw,26px); color:var(--ink); line-height:1.1; white-space:nowrap}
+.tier__price i{font-style:normal; font-family:'Golos Text',sans-serif; font-size:13px; color:var(--muted)}
+.tier__mat{color:var(--accent); font-size:15px; margin-top:3px}
+.tier__note{color:var(--muted); font-size:15px; margin-top:12px; padding-top:12px; border-top:1px solid var(--line)}
+.note-row{margin-top:clamp(26px,3.5vw,38px); padding-top:20px; border-top:1px solid var(--line)}
+.note-row p{color:var(--muted); font-size:15px; max-width:60ch}
+
+/* Работы */
+.works{display:grid; grid-template-columns:repeat(12,1fr); gap:clamp(14px,2vw,24px)}
+.work{grid-column:span 12; margin:0; border:0; padding:0; background:none; text-align:left;
+  font:inherit; color:inherit; cursor:zoom-in}
+.work__ph{overflow:hidden; background:rgba(27,24,21,.06); display:block}
+.work img{width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.work:hover img{transform:scale(1.03)}
+.work figcaption{margin-top:11px; font-size:15px; color:var(--muted)}
+
+/* Как работаем */
+.steps{display:grid; gap:0}
+.step{display:grid; gap:3px; padding:20px 0; border-top:1px solid var(--line); min-width:0}
+.step:last-child{border-bottom:1px solid var(--line)}
+.step__t{color:var(--ink); font-size:17px}
+.step__time{font-size:15px; color:var(--accent)}
+.step p{font-size:15px; color:var(--muted)}
+
+/* Материалы */
+.mats{display:grid}
+.mat{display:grid; gap:3px; padding:20px 0; border-top:1px solid var(--line)}
+.mat:last-child{border-bottom:1px solid var(--line)}
+.mat b{color:var(--ink); font-weight:500; font-size:17px}
+.mat span{color:var(--muted); font-size:15px; max-width:54ch}
+
+/* Отзывы */
+.revs{display:grid; gap:clamp(26px,4vw,40px)}
+.rev p{font-size:16px; color:var(--body)}
+.rev__who{margin-top:14px; font-size:15px; color:var(--muted)}
+.rating{margin-top:clamp(28px,4vw,44px); padding-top:20px; border-top:1px solid var(--line);
+  display:flex; flex-wrap:wrap; gap:6px 14px; align-items:baseline; color:var(--ink); font-size:15px}
+.rating em{font-style:normal; color:var(--muted); font-size:14px}
+
+/* Вопросы */
+.faq{max-width:800px; border-top:1px solid var(--line)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none; cursor:pointer; padding:20px 44px 20px 0; position:relative;
+  color:var(--ink); font-size:17px; min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after, summary::before{content:''; position:absolute; right:8px; top:50%;
+  background:var(--oak); transition:opacity .25s, transform .25s}
+summary::before{width:14px; height:1px; margin-top:0}
+summary::after{width:1px; height:14px; margin-top:-7px; margin-right:6.5px}
+details[open] summary::after{opacity:0}
+details p{padding:0 0 22px; color:var(--muted); font-size:15px; max-width:68ch}
+
+/* Контакты */
+.cont{display:grid; gap:26px}
+.cont dl{margin:0; display:grid; gap:20px}
+.cont dt{font-size:15px; color:var(--muted)}
+.cont dd{margin:2px 0 0; font-size:18px; color:var(--ink)}
+.cont__cta{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px}
+.cont__note{font-size:15px; color:var(--muted); max-width:46ch}
+
+/* Подвал */
+.ftr{background:var(--ink); color:rgba(247,243,236,.66); padding:40px 0; font-size:15px}
+.ftr__in{display:grid; gap:10px}
+
+/* Липкая полоса связи — на телефоне она всегда под рукой */
+.callbar{
+  position:fixed; left:0; right:0; bottom:0; z-index:45;
+  display:grid; grid-template-columns:1fr 1fr; gap:1px;
+  background:var(--line); border-top:1px solid var(--line);
+}
+.callbar button{
+  min-height:58px; border:0; cursor:pointer; background:var(--cream); color:var(--ink);
+  font:500 15px/1 'Golos Text', sans-serif; display:flex; align-items:center; justify-content:center; gap:9px;
+}
+.callbar button:active{background:var(--sand)}
+.callbar .wa{background:#25D366; color:#fff}
+.callbar svg{width:19px; height:19px; flex:none}
+
+/* Плашка, которая объясняет, что кнопка сделает на рабочем сайте */
+.toast{
+  position:fixed; left:14px; right:14px; bottom:72px; z-index:50;
+  background:var(--ink); color:var(--cream); padding:14px 16px; font-size:15px; line-height:1.5;
+  opacity:0; transform:translateY(10px); pointer-events:none;
+  transition:opacity .25s ease, transform .25s ease;
+}
+.toast.on{opacity:1; transform:none}
+
+/* Лайтбокс */
+.lb{position:fixed; inset:0; z-index:60; background:rgba(16,14,12,.95); display:none;
+  align-items:center; justify-content:center; padding:16px}
+.lb.on{display:flex}
+.lb img{max-width:100%; max-height:78vh; object-fit:contain}
+.lb figcaption{color:rgba(255,255,255,.8); text-align:center; margin-top:14px; font-size:15px}
+.lb__nav{position:absolute; top:0; bottom:0; width:22%; min-width:60px; border:0; background:none;
+  cursor:pointer; color:#fff; font-size:32px; opacity:.65}
+.lb__nav:hover{opacity:1}
+.lb__prev{left:0} .lb__next{right:0}
+.lb__close{position:absolute; top:14px; right:14px; width:44px; height:44px; border-radius:0;
+  border:1px solid rgba(255,255,255,.3); background:rgba(0,0,0,.25); color:#fff; font-size:19px; cursor:pointer}
+
+.reveal{opacity:0; transform:translateY(14px); transition:opacity .8s ease, transform .8s ease}
+.reveal.in{opacity:1; transform:none}
+
+@media (min-width:760px){
+  .tiers{grid-template-columns:repeat(3,1fr)}
+}
+@media (min-width:700px){
+  body{padding-bottom:0}
+  .callbar{display:none}
+  .toast{left:auto; right:24px; bottom:24px; max-width:380px}
+  .hdr__tel{display:inline-flex}
+  .mats{grid-template-columns:1fr 1fr; column-gap:44px}
+  .mat:nth-last-child(2){border-bottom:1px solid var(--line)}
+  .revs{grid-template-columns:repeat(3,1fr)}
+  .cont{grid-template-columns:1fr 1fr; align-items:start; gap:44px}
+}
+@media (min-width:900px){
+  .steps{grid-template-columns:repeat(5,minmax(0,1fr)); column-gap:22px}
+  .step{border-bottom:0; align-content:start}
+  .step:last-child{border-bottom:0}
+  .works .work:nth-child(1), .works .work:nth-child(4), .works .work:nth-child(5){grid-column:span 7}
+  .works .work:nth-child(2), .works .work:nth-child(3), .works .work:nth-child(6){grid-column:span 5}
+  .works .work img{aspect-ratio:auto; height:clamp(240px,24vw,350px)}
+}
+@media (min-width:960px){
+  .hero::after{display:none}
+  .hero__in{width:auto; margin:0; display:grid; align-items:center;
+    grid-template-columns:minmax(0,1fr) minmax(0,46vw);
+    gap:clamp(30px,4.5vw,64px); padding:0 0 0 var(--gut)}
+  .hero__photo{position:relative; inset:auto; height:min(82vh,700px)}
+  .hero__text{color:var(--body); padding:44px 0}
+  .hero__text h1{color:var(--ink)}
+  .hero__sub{color:var(--muted)}
+  .over{color:var(--muted)}
+  .trust{border-top-color:var(--line); color:var(--muted)}
+  .trust b{color:var(--ink)}
+  .hero .btn{background:var(--ink); border-color:var(--ink); color:var(--cream)}
+  .hero .lnk{color:var(--ink); text-decoration-color:var(--oak)}
+  .hero .lnk:hover{color:var(--accent); text-decoration-color:var(--accent)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1; transform:none; transition:none}
+  .work img, .btn{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <a class="logo" href="#top" id="logo"></a>
+    <button class="hdr__tel" id="hdrTel" type="button" data-stub>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/></svg>
+      <span id="hdrTelText"></span>
+    </button>
+    <a class="btn" href="#kontakty">Контакты</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap hero__in">
+      <div class="hero__text">
+        <p class="over" id="over"></p>
+        <h1 id="h1"></h1>
+        <p class="hero__sub" id="heroSub"></p>
+        <div class="hero__cta">
+          <button class="btn" type="button" data-stub>Написать в WhatsApp</button>
+          <a class="lnk" href="#raboty">Смотреть работы</a>
+        </div>
+        <div class="trust" id="trust"></div>
+      </div>
+      <img class="hero__photo" id="heroPhoto" alt="" width="1600" height="1400" fetchpriority="high">
+    </div>
+  </section>
+
+  <section id="ceny">
+    <div class="wrap">
+      <div class="sec reveal">
+        <h2 id="pricesTitle"></h2>
+        <p class="lead" id="pricesLead"></p>
+      </div>
+      <div class="tiers reveal" id="prices"></div>
+      <div class="note-row reveal">
+        <p id="pricesFoot"></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="raboty" class="band">
+    <div class="wrap">
+      <div class="sec reveal">
+        <h2 id="worksTitle"></h2>
+        <p class="lead" id="worksLead"></p>
+      </div>
+      <div class="works reveal" id="works"></div>
+    </div>
+  </section>
+
+  <section id="kak">
+    <div class="wrap">
+      <div class="sec reveal"><h2 id="stepsTitle"></h2></div>
+      <div class="steps reveal" id="steps"></div>
+    </div>
+  </section>
+
+  <section id="materialy" class="band">
+    <div class="wrap">
+      <div class="sec reveal">
+        <h2 id="matsTitle"></h2>
+        <p class="lead" id="matsLead"></p>
+      </div>
+      <div class="mats reveal" id="mats"></div>
+    </div>
+  </section>
+
+  <section id="otzyvy">
+    <div class="wrap">
+      <div class="sec reveal"><h2 id="revsTitle"></h2></div>
+      <div class="revs reveal" id="revs"></div>
+      <div class="rating reveal" id="rating"></div>
+    </div>
+  </section>
+
+  <section id="voprosy" class="band">
+    <div class="wrap">
+      <div class="sec reveal"><h2 id="faqTitle"></h2></div>
+      <div class="faq reveal" id="faq"></div>
+    </div>
+  </section>
+
+  <section id="kontakty">
+    <div class="wrap">
+      <div class="sec reveal"><h2 id="contTitle"></h2></div>
+      <div class="cont reveal">
+        <dl id="contList"></dl>
+        <div>
+          <div class="cont__cta">
+            <button class="btn" type="button" data-stub>Позвонить</button>
+            <button class="btn btn--ghost" type="button" data-stub>Написать в WhatsApp</button>
+          </div>
+          <p class="cont__note" id="contNote"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="ftr">
+  <div class="wrap ftr__in">
+    <div id="ftrDemo"></div>
+    <div id="ftrYear"></div>
+  </div>
+</footer>
+
+<nav class="callbar" aria-label="Связаться">
+  <button type="button" data-stub>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.8.6a2 2 0 0 1 1.8 2.1z"/></svg>
+    Позвонить
+  </button>
+  <button class="wa" type="button" data-stub>
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.3 2.4 1.5.3.1.5.1.6 0l.9-1.1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.2 1.6z"/></svg>
+    WhatsApp
+  </button>
+</nav>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Фото работы">
+  <button class="lb__nav lb__prev" id="lbPrev" aria-label="Предыдущее фото">‹</button>
+  <figure style="margin:0">
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb__nav lb__next" id="lbNext" aria-label="Следующее фото">›</button>
+  <button class="lb__close" id="lbClose" aria-label="Закрыть">✕</button>
+</div>
+
+<script>
+(function(){
+  var C = CONFIG;
+  var $ = function(id){ return document.getElementById(id); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+
+  // Шапка и первый экран (<title>, description и og:* правятся вручную в <head>)
+  var parts = C.brand.split(' ');
+  $('logo').innerHTML = esc(parts[0]) + ' <span>' + esc(parts.slice(1).join(' ')) + '</span>';
+  $('hdrTelText').textContent = C.phone.display;
+  $('over').textContent = C.tagline;
+  $('h1').textContent = C.hero.h1;
+  $('heroSub').textContent = C.hero.sub;
+  $('heroPhoto').src = C.hero.photo;
+  $('heroPhoto').alt = C.hero.photoAlt;
+  $('trust').innerHTML = C.hero.trust.map(function(t){
+    var m = t.match(/^(\S+)\s+(.*)$/);
+    return '<span><b>' + esc(m ? m[1] : t) + '</b> ' + esc(m ? m[2] : '') + '</span>';
+  }).join('');
+
+  // Цены
+  $('pricesTitle').textContent = C.prices.title;
+  $('pricesLead').textContent = C.prices.lead;
+  $('pricesFoot').textContent = C.prices.footnote;
+  $('prices').innerHTML = C.prices.items.map(function(p, i){
+    return '<div class="tier">' +
+      '<span class="tier__ph"><img src="' + esc(p.img) + '" alt="' + esc(p.alt) + '" ' +
+      'width="800" height="560"' + (i > 0 ? ' loading="lazy"' : '') + ' decoding="async"></span>' +
+      '<div class="tier__top"><h3>' + esc(p.name) + '</h3>' +
+      '<p class="tier__price">' + esc(p.price) + ' <i>' + esc(p.unit) + '</i></p></div>' +
+      '<p class="tier__mat">' + esc(p.material) + '</p>' +
+      '<p class="tier__note">' + esc(p.note) + '</p>' +
+      '</div>';
+  }).join('');
+
+  // Работы
+  $('worksTitle').textContent = C.works.title;
+  $('worksLead').textContent = C.works.lead;
+  $('works').innerHTML = C.works.items.map(function(w, i){
+    return '<figure class="work" tabindex="0" role="button" data-i="' + i + '" aria-label="Открыть фото крупно: ' + esc(w.caption) + '">' +
+      '<span class="work__ph"><img src="' + esc(w.img) + '" alt="' + esc(w.alt) + '" ' +
+      'width="900" height="675"' + (i > 1 ? ' loading="lazy"' : '') + ' decoding="async"></span>' +
+      '<figcaption>' + esc(w.caption) + '</figcaption></figure>';
+  }).join('');
+
+  // Как работаем
+  $('stepsTitle').textContent = C.steps.title;
+  $('steps').innerHTML = C.steps.items.map(function(s){
+    return '<div class="step">' +
+      '<div class="step__t">' + esc(s.name) + '</div>' +
+      '<div class="step__time">' + esc(s.time) + '</div>' +
+      '<p>' + esc(s.text) + '</p></div>';
+  }).join('');
+
+  // Материалы
+  $('matsTitle').textContent = C.materials.title;
+  $('matsLead').textContent = C.materials.lead;
+  $('mats').innerHTML = C.materials.items.map(function(m){
+    return '<div class="mat"><b>' + esc(m.name) + '</b><span>' + esc(m.text) + '</span></div>';
+  }).join('');
+
+  // Отзывы
+  $('revsTitle').textContent = C.reviews.title;
+  $('revs').innerHTML = C.reviews.items.map(function(r){
+    return '<div class="rev"><p>' + esc(r.text) + '</p>' +
+      '<p class="rev__who">' + esc(r.name) + ', ' + esc(r.area) + '</p></div>';
+  }).join('');
+  $('rating').innerHTML = esc(C.reviews.rating) + ' <em>' + esc(C.reviews.disclaimer) + '</em>';
+
+  // Вопросы
+  $('faqTitle').textContent = C.faq.title;
+  $('faq').innerHTML = C.faq.items.map(function(f){
+    return '<details><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>';
+  }).join('');
+
+  // Контакты — ни формы, ни приёма заявок: сайт статический, без бэкенда
+  $('contTitle').textContent = C.contacts.title;
+  $('contList').innerHTML =
+    '<div><dt>Город</dt><dd>' + esc(C.address) + '</dd></div>' +
+    '<div><dt>Телефон</dt><dd>' + esc(C.phone.display) + '</dd></div>' +
+    '<div><dt>Режим работы</dt><dd>' + esc(C.hours) + '</dd></div>';
+  $('contNote').textContent = C.contacts.stub;
+
+  // Подвал
+  $('ftrDemo').textContent = C.demoNote;
+  $('ftrYear').textContent = '© ' + new Date().getFullYear() + ', ' + C.city;
+
+  // Кнопки связи. В образце номера нет, поэтому вместо звонка показываем,
+  // что эта кнопка сделает на сайте клиента. Там у неё будут tel: и wa.me.
+  var toast = $('toast'), toastTimer = null;
+  toast.textContent = C.contactStub;
+  document.querySelectorAll('[data-stub]').forEach(function(b){
+    b.addEventListener('click', function(){
+      toast.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function(){ toast.classList.remove('on'); }, 5000);
+    });
+  });
+
+  // Лайтбокс
+  var lb = $('lb'), lbImg = $('lbImg'), lbCap = $('lbCap'), cur = 0, back = null;
+  function show(i){
+    cur = (i + C.works.items.length) % C.works.items.length;
+    var w = C.works.items[cur];
+    lbImg.src = w.big;
+    lbImg.alt = w.alt;
+    lbCap.textContent = w.caption;
+    lb.classList.add('on');
+    document.body.style.overflow = 'hidden';
+    $('lbClose').focus();
+  }
+  function hide(){
+    lb.classList.remove('on');
+    document.body.style.overflow = '';
+    if (back) back.focus();
+  }
+  $('works').addEventListener('click', function(e){
+    var f = e.target.closest('.work'); if (f) { back = f; show(+f.dataset.i); }
+  });
+  $('works').addEventListener('keydown', function(e){
+    var f = e.target.closest('.work');
+    if (f && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); back = f; show(+f.dataset.i); }
+  });
+  $('lbClose').addEventListener('click', hide);
+  $('lbPrev').addEventListener('click', function(){ show(cur - 1); });
+  $('lbNext').addEventListener('click', function(){ show(cur + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) hide(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') hide();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // Мягкое появление при скролле
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(en){ if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прибыль по артикулам Wildberries</title>
+<meta name="description" content="Прибыль по каждому артикулу и размеру из финансовых отчётов Wildberries">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2311694a'/%3E%3Cpath d='M8 22l6-7 4 4 6-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="static/style.css">
+</head>
+<body><main>
+<p class="demo">Демо: магазин и цифры вымышлены, формат строк как в отчётах Wildberries. Автор: <a href="https://iserstuk.github.io">Игорь, разработчик</a>. Это копия страниц, сам сервис с API: <a href="https://wb-pribyl.vercel.app">wb-pribyl.vercel.app</a></p>
+<h1>Сколько заработал каждый товар</h1>
+<nav aria-label="Недели"><ul class="weeks">
+<li><a href="week-307401503.html">14–20 декабря</a></li>
+<li><a href="week-307401502.html">7–13 декабря</a></li>
+<li><a href="week-307401501.html" aria-current="page">30 ноября – 6 декабря</a></li>
+<li><a href="week-307401500.html">23–29 ноября</a></li>
+</ul></nav>
+
+
+<div class="total"><strong class="good">22 852&nbsp;₽</strong>
+<span class="dim">прибыль по 8 товарам из 8</span></div>
+
+
+
+<dl class="source">
+<dt>Финансовый отчёт</dt><dd>22 декабря в 16:16, строк: 884, <span class="good">полный</span></dd>
+<dt>Расходы на рекламу</dt><dd>22 декабря в 16:16, <span class="good">полные</span></dd>
+<dt>Сверка с итогами WB</dt><dd><span class="good">сходится до копейки</span></dd>
+</dl>
+
+
+
+
+<h2>Товар в плюсе, а размер в минусе</h2>
+<ul class="find"><li><a href="product-210001-307401501.html">Рубашка льняная, белая</a>:
+размер 48 теряет <b class="bad">1 358&nbsp;₽</b> при выкупе 10%, хотя весь товар принёс 4 343&nbsp;₽</li>
+</ul>
+
+
+
+<h2>Все товары, от худшего к лучшему</h2>
+<div class="scroll"><table>
+<thead><tr><th>Товар</th><th>Прибыль,&nbsp;₽</th><th>Маржа</th><th>Продано,&nbsp;шт.</th><th>Выкуп</th><th>Выручка,&nbsp;₽</th><th>Комиссия WB,&nbsp;₽</th><th>Логистика,&nbsp;₽</th><th>Реклама,&nbsp;₽</th></tr></thead>
+<tbody><tr>
+<td><a href="product-210004-307401501.html">Платье трикотажное, серое</a><small>DRESS-KNIT-GR</small></td>
+<td class="key bad">−11 954</td><td>−31%</td>
+<td>10</td><td>36%</td>
+<td>38 579</td><td>9 838</td><td>4 075</td>
+<td>18 937</td>
+</tr><tr>
+<td><a href="product-210003-307401501.html">Брюки широкие, чёрные</a><small>PANTS-WIDE-BK</small></td>
+<td class="key bad">−10 861</td><td>−20%</td>
+<td>18</td><td>33%</td>
+<td>54 772</td><td>13 967</td><td>8 379</td>
+<td>16 638</td>
+</tr><tr>
+<td><a href="product-210007-307401501.html">Юбка миди, бежевая</a><small>SKIRT-MIDI-BG</small></td>
+<td class="key good">4 299</td><td>12%</td>
+<td>16</td><td>64%</td>
+<td>35 374</td><td>9 020</td><td>3 273</td>
+<td>3 749</td>
+</tr><tr>
+<td><a href="product-210001-307401501.html">Рубашка льняная, белая</a><small>SHIRT-LINEN-WH</small></td>
+<td class="key good">4 343</td><td>7%</td>
+<td>22</td><td>48%</td>
+<td>61 632</td><td>15 716</td><td>6 407</td>
+<td>10 039</td>
+</tr><tr>
+<td><a href="product-210006-307401501.html">Худи оверсайз, зелёное</a><small>HOODIE-OVR-GN</small></td>
+<td class="key good">5 223</td><td>8%</td>
+<td>19</td><td>68%</td>
+<td>64 104</td><td>16 347</td><td>3 592</td>
+<td>8 287</td>
+</tr><tr>
+<td><a href="product-210002-307401501.html">Рубашка оксфорд, голубая</a><small>SHIRT-OXF-BL</small></td>
+<td class="key good">9 249</td><td>15%</td>
+<td>25</td><td>62%</td>
+<td>60 143</td><td>15 337</td><td>4 995</td>
+<td>4 724</td>
+</tr><tr>
+<td><a href="product-210008-307401501.html">Носки, набор 5 пар</a><small>SOCKS-SET5</small></td>
+<td class="key good">10 845</td><td>19%</td>
+<td>87</td><td>94%</td>
+<td>57 845</td><td>14 751</td><td>9 254</td>
+<td>2 291</td>
+</tr><tr>
+<td><a href="product-210005-307401501.html">Футболка базовая, белая</a><small>TEE-BASIC-WH</small></td>
+<td class="key good">11 707</td><td>13%</td>
+<td>95</td><td>79%</td>
+<td>90 653</td><td>23 117</td><td>13 502</td>
+<td>6 337</td>
+</tr></tbody></table></div>
+
+
+<footer><p>Прибыль = перечисление от WB − логистика − хранение, штрафы и удержания − реклама − налог 6% с выручки − себестоимость.</p>
+<p>Удержания без артикула, например хранение, делятся между товарами по выручке.</p></footer>
+</main></body>
+</html>
